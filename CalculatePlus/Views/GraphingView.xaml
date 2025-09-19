@@ -1,0 +1,21 @@
+<UserControl x:Class="CalculatePlus.Views.GraphingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <wv2:WebView2 Name="WebView" Source="https://www.desmos.com/calculator" />
+
+        <Border x:Name="ErrorDisplay" Background="#2D2D2D" Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Could not connect to Desmos. Please check your internet connection." 
+                           Foreground="White" 
+                           FontSize="16"/>
+                <Button x:Name="RetryButton" Content="Retry" Margin="0,10,0,0" Width="100" Click="RetryButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
